@@ -1,0 +1,67 @@
+﻿@model CasoPractico1_JoseRaulRodriguez.Models.ServiciosModel
+@if (TempData["error"] != null)
+{
+    <div class="mensaje error" id="mensaje">
+        <span>@TempData["error"]</span>
+        <button id="cerrar-modal">×</button>
+    </div>
+}
+else if (TempData["success"] != null)
+{
+    <div class="mensaje success" id="mensaje">
+        <span>@TempData["success"]</span>
+        <button id="cerrar-modal">×</button>
+    </div>
+}
+<section class="bienvenida">
+    <div>
+        <p>Apartado de Servicio</p>
+        <h1>
+            ESTE ES EL APARTADO DONDE PODRAS REGISTRAR LOS SERVICIOS DEL CENTRO DE SALUD
+        </h1>
+        <p>Este sector esta designado para que puedas registrar los servicios a los cuales se les podra reservar citas</p>
+    </div>
+</section>
+
+<div class="titulo-container">
+    <h2>
+        REGISTRO DE SERVICIOS
+    </h2>
+</div>
+
+<div class="act-container">
+    <h3>Acciones: </h3>
+    <a asp-action="Index">Lista</a>
+    <a class="activo" asp-action="Registro">Registrar</a>
+</div>
+
+<section class="registro-container">
+    <form class="formulario" asp-action="Registro">
+        <label>Nombre</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Examen de sangre" required asp-for="Nombre" />
+        <label>Descripción</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Se efectua una extraccion de sangre para ser examinada" required asp-for="Descripcion" />
+        <label>Monto</label>
+        <input type="number" class="entrada-datos" placeholder="Ej: 350000" required asp-for="Monto" />
+        <label>IVA</label>
+        <input type="number" class="entrada-datos" placeholder="Ej: 13" required asp-for="IVA" step="any" />
+        <label>Especialidad</label>
+        <select class="entrada-select" required asp-for="Especialidad">
+            <option value="1">Medicina General</option>
+            <option value="2">Imagenología</option>
+            <option value="3">Microbiología</option>
+        </select>
+        <label>Especialista</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Jose Raúl Rodríguez Paniagua" required asp-for="Especialista" />
+        <label>Clínica</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Mediplus" required asp-for="Clinica" />
+        <label>Estado</label>
+        <select class="entrada-select" required asp-for="Estado">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+        </select>
+        <button class="boton bg-normal">
+            Registrar
+        </button>
+    </form>
+</section>

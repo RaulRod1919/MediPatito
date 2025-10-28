@@ -1,0 +1,89 @@
+﻿@model List<CasoPractico1_JoseRaulRodriguez.Models.ServiciosModel>
+@if (TempData["error"] != null)
+{
+    <div class="mensaje error" id="mensaje">
+        <span>@TempData["error"]</span>
+        <button id="cerrar-modal">×</button>
+    </div>
+}
+else if (TempData["success"] != null)
+{
+    <div class="mensaje success" id="mensaje">
+        <span>@TempData["success"]</span>
+        <button id="cerrar-modal">×</button>
+    </div>
+}
+<section class="bienvenida">
+    <div>
+        <p>Apartado de Citas</p>
+        <h1>
+            ESTE ES EL APARTADO DONDE SE RESERVAN LOS SERVICIOS POR MEDIO DE CITAS
+        </h1>
+        <p>Los servicios que se encuentren en este apartado son aquellos disponibles para efectuar una reserva</p>
+    </div>
+</section>
+
+<div class="titulo-container">
+    <h2>
+        SERVICIOS DISPONIBLES PARA EFECTUAR CITA
+    </h2>
+</div>
+<div class="act-container">
+    <h3>Acciones: </h3>
+    <a class="activo" asp-action="Index">Lista</a>
+    <a asp-action="Buscar">Buscar Cita</a>
+</div>
+
+<section class="vista-tabla">
+    <section class="tabla-container">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Especialidad</th>
+                    <th>Especialista</th>
+                    <th>Monto</th>
+                    <th>Clínica</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ServiciosModel servicio in Model)
+                {
+                    @if (servicio.Estado)
+                    {
+                        <tr>
+                            <td>@servicio.Nombre</td>
+                            @switch (servicio.Especialidad)
+                            {
+                                case 1:
+                                    @:
+                                    <td>Medicina General</td>
+                                    break;
+                                case 2:
+                                    @:
+                                    <td>Imagenología</td>
+                                    break;
+                                case 3:
+                                    @:
+                                    <td>Microbiología</td>
+                                    break;
+                                default:
+                                    @:
+                                    <td>Sin especialidad</td>
+                                    break;
+                            }
+                            <td>@servicio.Especialista</td>
+                            <td>@servicio.Monto</td>
+                            <td>@servicio.Clinica</td>
+                            <td>
+                                <a class="boton bg-editar" asp-action="Reserva" asp-route-idServicio="@servicio.Id">Reservar</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </section>
+
+</section>

@@ -1,0 +1,31 @@
+﻿<section class="bienvenida">
+    <div>
+        <p>Apartado de Citas</p>
+        <h1>
+            ESTE ES EL APARTADO DONDE PODRAS BUSCAR LA CITA POR SU ID
+        </h1>
+        <p>Este sector esta designado para que puedas buscar una cita en específico</p>
+    </div>
+</section>
+
+<div class="titulo-container">
+    <h2>
+        BUSQUEDA DE CITA
+    </h2>
+</div>
+
+<div class="act-container">
+    <h3>Acciones: </h3>
+    <a asp-action="Index">Lista</a>
+    <a class="activo" asp-action="Buscar">Buscar Cita</a>
+</div>
+
+<section class="registro-container">
+    <form class="formulario" asp-action="DetalleCita">
+        <label>Id de la Cita</label>
+        <input type="number" class="entrada-datos" placeholder="Ej: 1" required name="id" />
+        <button class="boton bg-normal">
+            Buscar Cita
+        </button>
+    </form>
+</section>

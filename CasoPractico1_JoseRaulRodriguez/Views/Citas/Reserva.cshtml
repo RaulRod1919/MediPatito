@@ -1,0 +1,47 @@
+﻿@model CasoPractico1_JoseRaulRodriguez.Models.CitasModel
+<section class="bienvenida">
+    <div>
+        <p>Apartado de Citas</p>
+        <h1>
+            ESTE ES EL APARTADO DONDE PODRAS RESERVAR UNA CITA PARA UN PACIENTE
+        </h1>
+        <p>Este sector esta designado para que puedas registrar las citas a los pacientes</p>
+    </div>
+</section>
+
+<div class="titulo-container">
+    <h2>
+        REGISTRO DE CITAS
+    </h2>
+</div>
+
+<div class="act-container">
+    <h3>Acciones: </h3>
+    <a asp-action="Index">Lista</a>
+    <a asp-action="Buscar">Buscar Cita</a>
+</div>
+
+<section class="registro-container">
+    <form class="formulario" asp-action="Reserva">
+        <label>Nombre del Paciente</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Jose Raúl Rodríguez" required asp-for="NombreDeLaPersona" />
+        <label>Identificación</label>
+        <input type="number" class="entrada-datos" placeholder="Ej: 208740744" required asp-for="Identificacion" />
+        <label>Teléfono</label>
+        <input type="number" class="entrada-datos" placeholder="Ej: 60767155" required asp-for="Telefono" />
+        <label>Correo</label>
+        <input type="email" class="entrada-datos" placeholder="Ej: rod1212@gmail.com" required asp-for="Correo"/>
+        <label>Fecha de Nacimiento</label>
+        <input type="date" class="entrada-datos" required asp-for="FechaNacimiento" />
+        <label>Dirección</label>
+        <input type="text" class="entrada-datos" placeholder="Ej: Alajuela, Grecia, San Roque" required asp-for="Direccion" />
+        <label>Fecha de la Cita</label>
+        <input type="date" class="entrada-datos" required asp-for="FechaDeLaCita" />
+        <label>Monto Total</label>
+        <input type="number" class="entrada-datos" required readonly asp-for="MontoTotal" step="any" />
+        <input type="hidden" asp-for="IdServicio" />
+        <button class="boton bg-normal">
+            Registrar Cita
+        </button>
+    </form>
+</section>

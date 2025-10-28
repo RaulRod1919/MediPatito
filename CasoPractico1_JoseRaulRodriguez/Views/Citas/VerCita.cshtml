@@ -1,0 +1,51 @@
+﻿@model List<CasoPractico1_JoseRaulRodriguez.Models.CitasModel>
+<section class="bienvenida">
+    <div>
+        <p>Apartado de Citas</p>
+        <h1>
+            ESTE ES EL APARTADO DONDE PODRAS VER LAS CITAS RELACIONADAS CON EL SERVICIO "@TempData["servicio"]"
+        </h1>
+        <p>Prodas visualizar la lista de citas</p>
+    </div>
+</section>
+
+<div class="titulo-container">
+    <h2>
+        CITAS
+    </h2>
+</div>
+
+<section class="vista-tabla">
+    <section class="tabla-container">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Identificación</th>
+                    <th>Monto Total</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Fecha de Cita</th>
+                    <th>Fecha de Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (CitasModel cita in Model)
+                {
+                    <tr>
+                        <td>@cita.NombreDeLaPersona</td>
+                        <td>@cita.Telefono</td>
+                        <td>@cita.Correo</td>
+                        <td>@cita.Identificacion</td>
+                        <td>@cita.MontoTotal</td>
+                        <td>@cita.FechaNacimiento</td>
+                        <td>@cita.FechaDeLaCita</td>
+                        <td>@cita.FechaDeRegistro</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+</section>
